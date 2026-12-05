@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SlugRouteImport } from './routes/$slug'
+import { Route as AlgemeneVoorwaardenRouteImport } from './routes/algemene-voorwaarden'
 import { Route as BedanktRouteImport } from './routes/bedankt'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiebeleidEuRouteImport } from './routes/cookiebeleid-eu'
@@ -30,6 +31,11 @@ const IndexRoute = IndexRouteImport.update({
 const SlugRoute = SlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlgemeneVoorwaardenRoute = AlgemeneVoorwaardenRouteImport.update({
+  id: '/algemene-voorwaarden',
+  path: '/algemene-voorwaarden',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BedanktRoute = BedanktRouteImport.update({
@@ -86,6 +92,7 @@ const KennisbankPagePaginaRoute = KennisbankPagePaginaRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/bedankt': typeof BedanktRoute
   '/contact': typeof ContactRoute
   '/cookiebeleid-eu': typeof CookiebeleidEuRoute
@@ -100,6 +107,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/bedankt': typeof BedanktRoute
   '/contact': typeof ContactRoute
   '/cookiebeleid-eu': typeof CookiebeleidEuRoute
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$slug': typeof SlugRoute
+  '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/bedankt': typeof BedanktRoute
   '/contact': typeof ContactRoute
   '/cookiebeleid-eu': typeof CookiebeleidEuRoute
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$slug'
+    | '/algemene-voorwaarden'
     | '/bedankt'
     | '/contact'
     | '/cookiebeleid-eu'
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/$slug'
+    | '/algemene-voorwaarden'
     | '/bedankt'
     | '/contact'
     | '/cookiebeleid-eu'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/$slug'
+    | '/algemene-voorwaarden'
     | '/bedankt'
     | '/contact'
     | '/cookiebeleid-eu'
@@ -174,6 +186,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SlugRoute: typeof SlugRoute
+  AlgemeneVoorwaardenRoute: typeof AlgemeneVoorwaardenRoute
   BedanktRoute: typeof BedanktRoute
   ContactRoute: typeof ContactRoute
   CookiebeleidEuRoute: typeof CookiebeleidEuRoute
@@ -200,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/$slug'
       fullPath: '/$slug'
       preLoaderRoute: typeof SlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/algemene-voorwaarden': {
+      id: '/algemene-voorwaarden'
+      path: '/algemene-voorwaarden'
+      fullPath: '/algemene-voorwaarden'
+      preLoaderRoute: typeof AlgemeneVoorwaardenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bedankt': {
@@ -278,6 +298,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SlugRoute: SlugRoute,
+  AlgemeneVoorwaardenRoute: AlgemeneVoorwaardenRoute,
   BedanktRoute: BedanktRoute,
   ContactRoute: ContactRoute,
   CookiebeleidEuRoute: CookiebeleidEuRoute,
@@ -292,12 +313,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

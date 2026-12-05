@@ -1,7 +1,7 @@
 import { appEnv } from './env'
 
 /** Bewaartermijn voor aanvragen en intakes in de site-database (staat ook in de privacyverklaring, content/juridisch.ts) */
-export const BEWAARTERMIJN_JAREN = 5
+export const BEWAARTERMIJN_JAREN = 1
 
 /**
  * Wist persoonsgegevens ouder dan de bewaartermijn. Leads worden geanonimiseerd: naam, contactgegevens, bericht, extra velden

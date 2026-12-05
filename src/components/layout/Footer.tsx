@@ -98,6 +98,10 @@ export default function Footer() {
               <Link to="/privacyverklaring-eu/" className="tik hover:underline">
                 Privacyverklaring
               </Link>
+              <span aria-hidden="true">-</span>
+              <Link to="/algemene-voorwaarden/" className="tik hover:underline">
+                Algemene voorwaarden
+              </Link>
               <span aria-hidden="true" className="max-[479px]:hidden">
                 -
               </span>
