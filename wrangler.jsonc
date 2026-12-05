@@ -17,7 +17,7 @@
 	// Nog niet live. Livegang zoals belastingbemiddelaar.nl: worker-routes ontbindenbv.nl/* en www.ontbindenbv.nl/* met Proxied
 	// A-records (geen custom domains). Tot die tijd alleen workers.dev als test-URL (robots: Disallow, X-Robots-Tag noindex).
 	"workers_dev": true,
-	// Dagelijks om 03:15 UTC: persoonsgegevens ouder dan de bewaartermijn (5 jaar) opschonen, zie src/server/bewaartermijn.ts
+	// Dagelijks om 03:15 UTC: persoonsgegevens ouder dan de bewaartermijn (1 jaar) opschonen, zie src/server/bewaartermijn.ts
 	"triggers": {
 		"crons": ["15 3 * * *"]
 	},
