@@ -1,60 +1,38 @@
 import { site } from '../lib/site'
+import { algemeneVoorwaarden, pdfAlgemeneVoorwaarden, pdfPrivacyverklaring, privacyverklaringBcf } from './bcf-documenten'
 
-/* Privacyverklaring en cookiebeleid. De oude site toonde hier een automatisch gegenereerd Complianz-beleid voor de
-   WordPress-installatie; deze teksten beschrijven de werking van de nieuwe site (formulieren, opslag, cookies).
-   Door de eigenaar te laten bevestigen (zie PROJECT.md). */
+/* Privacyverklaring: de verklaring van BCF Advies B.V. (versie 30 november 2026, letterlijk uit content/bcf-documenten.ts) met daaronder
+   een aanvulling over wat deze website zelf verwerkt (formulieren, herkomst, cookies en de partijen achter de site). Die aanvulling
+   staat niet in de pdf en is door de eigenaar te bevestigen (zie PROJECT.md). Het cookiebeleid is voor deze site geschreven. */
 
+/** Datum van het cookiebeleid */
 export const bijgewerkt = '10 november 2026'
-const privacyBijgewerkt = '10 november 2026'
-
-const adres = `${site.address.street}, ${site.address.postalCode} ${site.address.city}`
 
 export const privacyverklaring = `
-<p>${site.name} is een handelsnaam van ${site.legalName} (KvK ${site.kvk}). ${site.legalName} is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in deze privacyverklaring. Bezoekadres: ${adres}. Heb je vragen? Mail ons via <a href="mailto:${site.email}">${site.email}</a>${site.phone ? ` of bel <a class="whitespace-nowrap" href="${site.phoneHref}">${site.phone}</a>` : ''}.</p>
+<p><a href="${pdfPrivacyverklaring}" download>Download de privacyverklaring als pdf</a></p>
+${privacyverklaringBcf}
 
-<h2>Welke gegevens verwerken wij?</h2>
+<h2>Aanvulling: gebruik van deze website</h2>
+<p>Deze aanvulling beschrijft wat ${site.domain} zelf verwerkt als u de website bezoekt of een formulier invult. Voor al het overige geldt de privacyverklaring hierboven.</p>
 <ul>
-<li><strong>Contactformulieren</strong> (hoofdformulier, contactpagina en gratis intakegesprek): naam, e-mailadres, telefoonnummer, je bericht en, bij het intakeformulier, je voorkeursmoment om gebeld te worden.</li>
-<li><strong>Intakegesprek</strong>: wat je ons vertelt over je BV (bijvoorbeeld activa, schulden en de gewenste vorm van ontbinding). Deze gegevens leggen onze medewerkers vast in je dossier.</li>
-<li><strong>Herkomst van je bezoek</strong>: de bron en campagne waarmee je op onze site kwam (bijvoorbeeld een Google-advertentie of zoekresultaat), de pagina waarop je het formulier invulde en het type apparaat. We bewaren dit bij je aanvraag om te zien welke kanalen werken.</li>
-<li><strong>Beveiliging tegen misbruik</strong>: je IP-adres slaan we niet op, alleen een daarvan afgeleide, gehashte code die elke dag verandert. Daarmee voorkomen we dat iemand het formulier massaal invult.</li>
-<li><strong>Websitegebruik</strong>: paginastatistieken zonder cookies en zonder IP-adressen op te slaan, en, alleen met jouw toestemming, statistiek- en marketingcookies (zie het <a href="/cookiebeleid-eu/">cookiebeleid</a>).</li>
+<li><strong>Contactformulieren</strong> (hoofdformulier, contactpagina en gratis intakegesprek): naam, e-mailadres, telefoonnummer, uw bericht en, bij het intakeformulier, uw voorkeursmoment om gebeld te worden. Elke aanvraag komt ook in ons klantsysteem BBase terecht.</li>
+<li><strong>Herkomst van uw bezoek</strong>: de bron en campagne waarmee u op de site kwam (bijvoorbeeld een Google-advertentie of zoekresultaat), de pagina waarop u het formulier invulde en het type apparaat. Dit bewaren we bij uw aanvraag om te zien welke kanalen werken.</li>
+<li><strong>Beveiliging tegen misbruik</strong>: uw IP-adres slaan we niet op, alleen een daarvan afgeleide, gehashte code die elke dag verandert. Daarmee voorkomen we dat iemand het formulier massaal invult.</li>
+<li><strong>Websitegebruik</strong>: paginastatistieken zonder cookies en zonder IP-adressen op te slaan, en alleen met uw toestemming statistiek- en marketingcookies (zie het <a href="/cookiebeleid-eu/">cookiebeleid</a>). U kunt uw toestemming altijd aanpassen of intrekken via "Cookievoorkeuren" onderaan elke pagina.</li>
 </ul>
-
-<h2>Waarvoor gebruiken wij deze gegevens?</h2>
+<p>Voor de website werken we daarnaast met deze partijen:</p>
 <ul>
-<li>Je aanvraag behandelen en contact met je opnemen over een kosteloze intake (uitvoering van je verzoek).</li>
-<li>Een dossier opbouwen en de ontbinding of liquidatie van je BV verzorgen, inclusief het contact met de KVK en andere instanties (uitvoering van de overeenkomst).</li>
-<li>Onze website, dienstverlening en advertenties verbeteren (gerechtvaardigd belang, of jouw toestemming bij cookies).</li>
-<li>Voldoen aan wettelijke verplichtingen.</li>
+<li><strong>Cloudflare</strong>: hosting van de website, opslag van formulierinzendingen en de paginastatistieken.</li>
+<li><strong>Resend</strong>: verzenden van de e-mailmelding aan ons kantoor wanneer u een formulier invult.</li>
+${site.hubspotId ? '<li><strong>HubSpot</strong> (Europese servers): contactbeheer van aanvragen. Alleen met uw toestemming meet HubSpot ook uw bezoeken aan de site.</li>\n' : ''}<li><strong>Advertise Experts</strong>: ons marketingbureau, dat de website en onze advertenties beheert en daarvoor aanvragen inziet om te beoordelen welke kanalen werken.</li>
+<li><strong>Google</strong> (Tag Manager, Analytics, Ads): alleen met uw toestemming voor statistiek of marketing. Met toestemming voor marketing sturen we bij een aanvraag ook uw e-mailadres, telefoonnummer en naam onherkenbaar gemaakt (gehasht) naar Google Ads, zodat we kunnen meten welke advertenties tot aanvragen leiden.</li>
 </ul>
+<p>Lees ook onze <a href="/algemene-voorwaarden/">algemene voorwaarden</a>.</p>
+`
 
-<h2>Met wie delen wij gegevens?</h2>
-<p>Wij verkopen je gegevens niet. We delen ze alleen met partijen die ze voor ons verwerken, op basis van een verwerkersovereenkomst of de standaardvoorwaarden van die partij:</p>
-<ul>
-<li><strong>BBase</strong>: ons eigen klantsysteem, dat bij een externe cloudpartij draait. Hierin beheren we aanvragen en dossiers; elke aanvraag via de website komt hierin terecht.</li>
-${site.hubspotId ? '<li><strong>HubSpot</strong> (Europese servers): contactbeheer. Je aanvraag wordt bij je contactgegevens vastgelegd. Alleen met jouw toestemming meet HubSpot ook je bezoeken aan de site.</li>\n' : ''}<li><strong>Cloudflare</strong>: hosting van de website, opslag van formulierinzendingen en de paginastatistieken.</li>
-<li><strong>Resend</strong>: verzenden van de e-mailmelding aan ons kantoor wanneer je een formulier invult.</li>
-<li><strong>Advertise Experts</strong>: ons marketingbureau, dat de website en onze advertenties beheert en daarvoor aanvragen inziet om te beoordelen welke kanalen werken.</li>
-<li><strong>Google</strong> (Tag Manager, Analytics, Ads): alleen met jouw toestemming voor statistiek of marketing. Met toestemming voor marketing sturen we bij een aanvraag ook je e-mailadres, telefoonnummer en naam onherkenbaar gemaakt (gehasht) naar Google Ads, zodat we kunnen meten welke advertenties tot aanvragen leiden.</li>
-</ul>
-<p>Sommige van deze partijen zijn gevestigd buiten de Europese Economische Ruimte. Zij werken met passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie.</p>
-
-<h2>Hoe lang bewaren wij gegevens?</h2>
-<p>We bewaren persoonsgegevens niet langer dan nodig is voor de doelen waarvoor we ze verzamelen of dan de wet vereist:</p>
-<ul>
-<li><strong>Klantdossiers</strong>: zeven jaar na afronding van de opdracht, vanwege de wettelijke bewaarplicht voor onze administratie.</li>
-<li><strong>Aanvragen waaruit geen opdracht volgt</strong>: maximaal vijf jaar na je aanvraag. Daarna wissen we je naam, contactgegevens en bericht; wat overblijft (bijvoorbeeld via welke advertentie een aanvraag binnenkwam) is niet meer tot jou te herleiden. Wil je dat we je gegevens eerder verwijderen? Laat het ons weten, dan doen we dat.</li>
-<li><strong>Paginastatistieken</strong> bevatten geen namen, contactgegevens of IP-adressen; een bezoeker is daarin hooguit binnen één dag als dezelfde te herkennen.</li>
-</ul>
-
-<h2>Je rechten</h2>
-<p>Je hebt het recht om je gegevens in te zien, te laten corrigeren of te laten verwijderen, bezwaar te maken tegen de verwerking en je gegevens over te laten dragen. Je kunt een gegeven toestemming altijd intrekken, bijvoorbeeld via "Cookievoorkeuren" onderaan elke pagina. Stuur je verzoek naar <a href="mailto:${site.email}">${site.email}</a>; we reageren binnen vier weken. Kom je er niet uit met ons? Dan kun je een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl" rel="noopener" target="_blank">Autoriteit Persoonsgegevens</a>.</p>
-
-<h2>Beveiliging</h2>
-<p>Het verkeer met onze website verloopt versleuteld (https) en formuliergegevens worden opgeslagen in een afgeschermde database. Vermoed je misbruik of heb je een beveiligingsmelding? Neem dan direct contact met ons op.</p>
-
-<p><em>Laatst bijgewerkt: ${privacyBijgewerkt}.</em></p>
+export const algemeneVoorwaardenPagina = `
+<p><a href="${pdfAlgemeneVoorwaarden}" download>Download de algemene voorwaarden als pdf</a></p>
+${algemeneVoorwaarden}
 `
 
 export const cookiebeleid = `

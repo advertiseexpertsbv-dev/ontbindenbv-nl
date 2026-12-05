@@ -49,6 +49,12 @@ export const paginas = {
       'Lees hoe OntbindenBV.nl omgaat met je persoonsgegevens: welke gegevens we verwerken, waarom, met wie we ze delen en welke rechten je hebt.',
     path: '/privacyverklaring-eu/',
   },
+  algemeneVoorwaarden: {
+    title: 'Algemene voorwaarden',
+    description:
+      'De algemene voorwaarden van BCF Advies B.V. (handelsnaam OntbindenBV.nl), versie 30 november 2026: opdracht, betaling, tarieven en aansprakelijkheid.',
+    path: '/algemene-voorwaarden/',
+  },
   cookiebeleid: {
     title: 'Cookiebeleid (EU)',
     description: 'Welke cookies OntbindenBV.nl gebruikt, waarvoor, en hoe je je toestemming wijzigt of intrekt.',
