@@ -81,6 +81,9 @@ Migratieplan: Claude Doc "Migratieplan ontbindenbv.nl naar Cloudflare" (https://
   en toelichting deponeren en schuldeisers informeren; heropening alleen als er later baten opduiken. Zijn er nog bezittingen en
   schulden, dan gaan die bezittingen eerst eerlijk naar de schuldeisers, niet naar de aandeelhouders. Uitspraken over een gewone
   liquidatie mét vermogen (eerst schulden betalen, dan uitkeren) zijn correct en blijven staan. Nieuwe artikelen op dezelfde lijn.
+- BV opheffen met schulden (2026-12-25): vier artikelen samengevoegd op `/bv-opheffen-met-schulden/`; de andere drie zijn een 301 in
+  `src/content/redirects.ts`. De kennisbank heeft daardoor 69 artikelen op 7 pagina's; een hoger paginanummer gaat met een 302 naar
+  `/kennisbank/` (`src/server.ts`), omdat die pagina met nieuwe artikelen weer terugkomt.
 - Open: artikelen gebruiken u (sommige je), de rest van de site je; dubbele artikelen (o.a. turbo vs reguliere liquidatie, -2) nog
   samenvoegen met 301's.
 - `/bedankt/` staat op noindex (oud: index).

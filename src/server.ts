@@ -143,6 +143,10 @@ async function route(request: Request): Promise<Response> {
     })
   }
 
+  // Laatste pagina van de kennisbank die door minder artikelen is vervallen: tijdelijk (302), want met nieuwe artikelen komt hij terug
+  const kbPagina = /^\/kennisbank\/page\/(\d{1,2})$/.exec(pad)
+  if (kbPagina && Number(kbPagina[1]) > aantalPaginas) return Response.redirect(`${site.url}/kennisbank/`, 302)
+
   // Oude WordPress-paden
   if (pad === '/category/uncategorized') return Response.redirect(`${site.url}/kennisbank/`, 301)
   if (NAAR_HOME.some((o) => pad === o || pad.startsWith(`${o}/`))) return Response.redirect(`${site.url}/`, 301)

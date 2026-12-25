@@ -28,6 +28,10 @@ export const REDIRECTS: Record<string, string> = {
   '/ontbindenbv-nl-bv-liquideren': '/dienst/lege-bv-turbo-liquidatie/',
   // Kostenartikel zonder bedragen: de oude slug noemde een prijs
   '/wat-kost-het-ontbinden-van-een-bv-2025-vanaf-e289': '/wat-kost-het-ontbinden-van-een-bv-2025/',
+  // Samengevoegd tot één artikel (2026-12-25): vier artikelen over een BV opheffen met schulden stonden elkaar in Google in de weg
+  '/bv-opheffen-met-schulden-2': '/bv-opheffen-met-schulden/',
+  '/waarom-bv-opheffen-met-schulden-mogelijk-is-2025': '/bv-opheffen-met-schulden/',
+  '/bv-opheffen-met-schulden-stappenplan-advies-2025': '/bv-opheffen-met-schulden/',
   // Dienst "BV met activa" geschrapt (klant 2026-11-10: geen reguliere liquidatie): naar turboliquidatie
   '/dienst/bv-met-activa': '/dienst/lege-bv-turbo-liquidatie/',
 }

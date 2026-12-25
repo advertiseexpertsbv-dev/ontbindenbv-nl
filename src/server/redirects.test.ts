@@ -19,6 +19,8 @@ registerHooks({
 })
 
 const { default: worker } = await import('../server.ts')
+const { doelVoor } = await import('../content/redirects.ts')
+const { aantalPaginas } = await import('../content/blog.ts')
 
 async function locatie(pad: string, host = 'https://ontbindenbv.nl') {
   const res = await worker.fetch(new Request(host + pad))
@@ -118,4 +120,36 @@ test('verwijderde pagina’s (stichting, liquidatiegids, BV met activa) gaan per
     assert.equal(r.status, 301, pad)
     assert.equal(r.location, doel, pad)
   }
+})
+
+test('samengevoegde artikelen over een BV met schulden gaan permanent, in één stap, naar het artikel dat blijft', async () => {
+  for (const slug of [
+    'bv-opheffen-met-schulden-2',
+    'waarom-bv-opheffen-met-schulden-mogelijk-is-2025',
+    'bv-opheffen-met-schulden-stappenplan-advies-2025',
+  ]) {
+    for (const pad of [`/${slug}`, `/${slug}/`, `/${slug}/?utm_source=oud`]) {
+      const r = await locatie(pad)
+      assert.equal(r.status, 301, pad)
+      assert.equal(r.location, 'https://ontbindenbv.nl/bv-opheffen-met-schulden/', pad)
+    }
+  }
+})
+
+test('sitemap en llms.txt noemen de samengevoegde artikelen niet meer; geen enkel artikel is ook een redirect', async () => {
+  const sitemap = await (await worker.fetch(new Request('https://ontbindenbv.nl/sitemap.xml'))).text()
+  const llms = await (await worker.fetch(new Request('https://ontbindenbv.nl/llms.txt'))).text()
+  for (const tekst of [sitemap, llms]) {
+    assert.match(tekst, /https:\/\/ontbindenbv\.nl\/bv-opheffen-met-schulden\//)
+    assert.doesNotMatch(tekst, /bv-opheffen-met-schulden-2|mogelijk-is-2025|stappenplan-advies-2025/)
+  }
+  for (const [, pad] of sitemap.matchAll(/<loc>https:\/\/ontbindenbv\.nl(\/[^<]*)<\/loc>/g)) {
+    assert.equal(doelVoor(pad.replace(/\/$/, '') || '/'), undefined, pad)
+  }
+})
+
+test('een vervallen laatste pagina van de kennisbank gaat tijdelijk naar het overzicht', async () => {
+  const r = await locatie(`/kennisbank/page/${aantalPaginas + 1}/`)
+  assert.equal(r.status, 302)
+  assert.equal(r.location, 'https://ontbindenbv.nl/kennisbank/')
 })
