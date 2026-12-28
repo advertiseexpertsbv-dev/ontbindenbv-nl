@@ -76,6 +76,9 @@ Migratieplan: Claude Doc "Migratieplan ontbindenbv.nl naar Cloudflare" (https://
   en het informeren van schuldeisers (`TURBO_UITLEG` in `content/home.ts`); doorlooptijd overal "binnen 24 uur van start" en
   "vaak binnen een week geregeld"; garantie- en 9,4-claims uit de artikelen. Telefoons krijgen een uitsnede van de hero
   (`hero-mobiel.webp`, `scripts/hero-mobiel.mjs`, 39 kB i.p.v. 107 kB).
+- Vordering op de DGA (2026-12-28): vier artikelen samengevoegd op `/bv-opheffen-met-een-vordering-op-de-dga-2025/`; de andere drie zijn
+  een 301 in `src/content/redirects.ts`. Het artikel noemt de box 2-tarieven en de leengrens van 2027: elk jaar in december nakijken.
+  Het blok met de gele knop midden in de tekst is de klasse `.artikel-cta` (`src/styles.css`).
 - Kennisbank turbo-uitleg (2026-11-10): 43 artikelen noemden "geen schulden" of "geen passiva" als voorwaarde voor turboliquidatie.
   Nu overal: geen baten op het moment van ontbinding, schulden mogen blijven staan, binnen 14 dagen balans, staat van baten en lasten
   en toelichting deponeren en schuldeisers informeren; heropening alleen als er later baten opduiken. Zijn er nog bezittingen en

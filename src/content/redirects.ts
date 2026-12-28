@@ -24,6 +24,10 @@ export const REDIRECTS: Record<string, string> = {
   '/stichting-opheffen-kvk-ontbinden-2025': '/',
   '/stichting-opheffen-ontbinden-kvk-2025': '/',
   '/stichting-liquideren-kvk-vereffening-2025': '/',
+  // Samengevoegd tot één artikel (2026-12-28): vier artikelen over een vordering op de DGA stonden elkaar in Google in de weg
+  '/vordering-op-de-dga-bv-ontbinden': '/bv-opheffen-met-een-vordering-op-de-dga-2025/',
+  '/bv-ontbinden-met-een-vordering-op-de-dga': '/bv-opheffen-met-een-vordering-op-de-dga-2025/',
+  '/ontbinden-met-een-vordering-op-de-dga': '/bv-opheffen-met-een-vordering-op-de-dga-2025/',
   // Liquidatiegids met prijzen ("turboliquidatie vanaf €289", "reguliere liquidatie €750–€1.000"): naar turboliquidatie
   '/ontbindenbv-nl-bv-liquideren': '/dienst/lege-bv-turbo-liquidatie/',
   // Kostenartikel zonder bedragen: de oude slug noemde een prijs
