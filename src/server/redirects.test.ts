@@ -105,6 +105,24 @@ test('sitemap_index.xml blijft de sitemap zelf; stylesheet en overige /wp- paden
   }
 })
 
+test('samengevoegde artikelen over een vordering op de DGA gaan permanent, in één stap, naar het artikel dat blijft', async () => {
+  const doel = 'https://ontbindenbv.nl/bv-opheffen-met-een-vordering-op-de-dga-2025/'
+  const weg = ['vordering-op-de-dga-bv-ontbinden', 'bv-ontbinden-met-een-vordering-op-de-dga', 'ontbinden-met-een-vordering-op-de-dga']
+  for (const slug of weg) {
+    for (const pad of [`/${slug}`, `/${slug}/`, `/${slug}/?utm_source=oud`]) {
+      const r = await locatie(pad)
+      assert.equal(r.status, 301, pad)
+      assert.equal(r.location, doel, pad)
+    }
+  }
+  // Sitemap en llms.txt noemen alleen nog het artikel dat blijft
+  for (const bestand of ['/sitemap.xml', '/llms.txt']) {
+    const tekst = await (await worker.fetch(new Request(`https://ontbindenbv.nl${bestand}`))).text()
+    assert.ok(tekst.includes(doel), bestand)
+    for (const slug of weg) assert.ok(!tekst.includes(`ontbindenbv.nl/${slug}/`), `${bestand}: ${slug}`)
+  }
+})
+
 test('verwijderde pagina’s (stichting, liquidatiegids, BV met activa) gaan permanent naar een passende pagina', async () => {
   for (const [pad, doel] of [
     ['/stichting-opheffen-eenvoudig-zonder-notaris/', 'https://ontbindenbv.nl/'],
